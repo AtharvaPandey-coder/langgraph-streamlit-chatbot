@@ -74,6 +74,7 @@ streamlit run streamlit_threading_frontend.py
 4. The reply is shown in the chat (all at once, or streamed token by token).
 5. The checkpointer saves the conversation under its `thread_id`:
    - `MemorySaver` keeps it in memory (lost when the app stops).
+   - `SqliteSaver` stores it in `chatbot.db`, so old chats can be listed and resumed later.
 
 
 ## Tech Stack
