@@ -31,8 +31,13 @@ graph.add_edge("chat_node", END)
 
 chatbot = graph.compile(checkpointer=checkpointer)
 
-CONFIG={'configurable':{'thread_id':'thread-1'}}
+def retrieve_all_threads():
 
-response=chatbot.invoke({'messages':HumanMessage('hi i am happy today')},config=CONFIG,stream_mode='messages')
+    all_threads=set()
+    for checkpoint in checkpointer.list(None):
 
-print(response)
+        all_threads.add(checkpoint.config['configurable']['thread_id'])
+
+    return list(all_threads)
+
+
