@@ -62,7 +62,5 @@ streamlit run streamlit_streaming_chatbot.py
 Python, Streamlit, LangGraph, LangChain, OpenAI
 
 ## Future Improvements
-
-- Multiple chat threads
 - Tools and RAG support
 - Persistent memory with a database checkpointer
