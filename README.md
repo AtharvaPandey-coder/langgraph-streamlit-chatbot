@@ -1,6 +1,6 @@
 # LangGraph Streamlit Chatbot
 
-A simple chatbot with a Streamlit chat interface and a LangGraph backend. It remembers the conversation within a session using LangGraph's `MemorySaver` checkpointer, and comes in two versions: a normal one and a streaming one.
+A simple chatbot with a Streamlit chat interface and a LangGraph backend. It remembers the conversation within a session using LangGraph's `MemorySaver` checkpointer, and comes in three versions: a normal one and a streaming one and one with resume chat feature.
 
 ## Features
 
@@ -62,7 +62,5 @@ streamlit run streamlit_streaming_chatbot.py
 Python, Streamlit, LangGraph, LangChain, OpenAI
 
 ## Future Improvements
-
-- Multiple chat threads
 - Tools and RAG support
 - Persistent memory with a database checkpointer
