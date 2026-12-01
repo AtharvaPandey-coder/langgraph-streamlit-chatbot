@@ -20,7 +20,7 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
 ├── streamlit_frontend.py             # Streamlit UI, full reply at once
 ├── streamlit_streaming_chatbot.py    # Streamlit UI, streaming reply
 ├── streamlit_frontend_threading.py   # Streamlit UI, multiple chat threads (in-memory)
-├── streamlit_threading_frontend.py   # Streamlit UI, multiple chat threads + SQLite (resume old chats)
+├── streamlit_threading_frontend.py   # Streamlit UI, multiple chat threads 
 ├── chatbot.db                        # SQLite database storing conversations
 ├── .env                              # API key (not uploaded to GitHub)
 └── README.md
