@@ -1,6 +1,6 @@
 # LangGraph Streamlit Chatbot
 
-A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers conversations using LangGraph checkpointers, first in memory and then in a SQLite database so chats survive app restarts. It comes in four versions: normal replies, streaming replies, multi-chat with threading, and multi-chat with SQLite persistence.
+A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers conversations using LangGraph checkpointers, first in memory and then in a SQLite database so chats survive app restarts. Every chat thread is traced with LangSmith, so you can inspect each run. It comes in four versions: normal replies, streaming replies, multi-chat with threading, and multi-chat with SQLite persistence.
 
 ## Features
 
@@ -10,8 +10,8 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
 - Normal replies and token-by-token streaming
 - Multiple chat threads with a sidebar to start new chats and switch between them
 - Persistent chat history using a SQLite database (`chatbot.db`)
+- LangSmith tracing: every thread is tracked with its `thread_id`, so runs can be inspected and debugged
 - Built with `gemini-2.5-flash` (easy to swap for another model)
-
 ## Project Structure
 
 ```
@@ -37,13 +37,20 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
 
 2. Install the dependencies
    ```
-   pip install streamlit langgraph langgraph-checkpoint-sqlite langchain-google-genai langchain-core python-dotenv
+   pip install streamlit langgraph langgraph-checkpoint-sqlite langchain-google-genai langchain-core python-dotenv langsmith
    ```
 
-3. Create a `.env` file and add your key
+3. Create a `.env` file and add your keys
    ```
-   GOOGLE_API_KEY=your_key_here
+   GOOGLE_API_KEY=your_google_key_here
+
+   LANGSMITH_TRACING=true
+   LANGSMITH_API_KEY=your_langsmith_key_here
+   LANGSMITH_PROJECT=langgraph-streamlit-chatbot
    ```
+   Get a free LangSmith key at https://smith.langchain.com. To turn tracing off, set `LANGSMITH_TRACING=false`.
+
+## Run
 
 ## Run
 
@@ -76,11 +83,41 @@ streamlit run streamlit_threading_frontend.py
 5. The checkpointer saves the conversation under its `thread_id`:
    - `MemorySaver` keeps it in memory (lost when the app stops).
    - `SqliteSaver` stores it in `chatbot.db`, so old chats can be listed and resumed later.
+  
+## Thread Tracking with LangSmith
 
+The `CONFIG` passed to the chatbot does two jobs: it tells the checkpointer which thread to use, and it tags the run so LangSmith can group runs by thread.
+
+```python
+CONFIG = {
+    "configurable": {"thread_id": st.session_state["thread_id"]},
+    "metadata": {"thread_id": st.session_state["thread_id"]},
+    "run_name": "chat_turn",
+}
+
+with st.chat_message("assistant"):
+    ai_message = st.write_stream(
+        message_chunk.text
+        for message_chunk, metadata in chatbot.stream(
+            {"messages": [HumanMessage(content=user_input)]},
+            config=CONFIG,
+            stream_mode="messages",
+        )
+    )
+```
+
+- `configurable.thread_id`: LangGraph uses this to load and save the right conversation in the checkpointer.
+- `metadata.thread_id`: LangSmith stores this as a tag on the trace, so you can filter runs by thread.
+- `run_name`: the label each trace shows in LangSmith (here, `chat_turn`).
+
+Open your project on https://smith.langchain.com and you can:
+- See every run with its input, output, latency and token usage
+- Filter runs by `thread_id` to follow one conversation from start to end
+- Debug a bad reply by opening the exact trace behind it
 
 ## Tech Stack
 
-Python, Streamlit, LangGraph, LangChain, Google Gemini, SQLite
+Python, Streamlit, LangGraph, LangChain, Google Gemini, SQLite,LangSmith
 
 ## Future Improvements
 
