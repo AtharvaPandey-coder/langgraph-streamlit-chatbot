@@ -76,7 +76,37 @@ streamlit run streamlit_threading_frontend.py
 5. The checkpointer saves the conversation under its `thread_id`:
    - `MemorySaver` keeps it in memory (lost when the app stops).
    - `SqliteSaver` stores it in `chatbot.db`, so old chats can be listed and resumed later.
+  
+## Thread Tracking with LangSmith
 
+The `CONFIG` passed to the chatbot does two jobs: it tells the checkpointer which thread to use, and it tags the run so LangSmith can group runs by thread.
+
+```python
+CONFIG = {
+    "configurable": {"thread_id": st.session_state["thread_id"]},
+    "metadata": {"thread_id": st.session_state["thread_id"]},
+    "run_name": "chat_turn",
+}
+
+with st.chat_message("assistant"):
+    ai_message = st.write_stream(
+        message_chunk.text
+        for message_chunk, metadata in chatbot.stream(
+            {"messages": [HumanMessage(content=user_input)]},
+            config=CONFIG,
+            stream_mode="messages",
+        )
+    )
+```
+
+- `configurable.thread_id`: LangGraph uses this to load and save the right conversation in the checkpointer.
+- `metadata.thread_id`: LangSmith stores this as a tag on the trace, so you can filter runs by thread.
+- `run_name`: the label each trace shows in LangSmith (here, `chat_turn`).
+
+Open your project on https://smith.langchain.com and you can:
+- See every run with its input, output, latency and token usage
+- Filter runs by `thread_id` to follow one conversation from start to end
+- Debug a bad reply by opening the exact trace behind it
 
 ## Tech Stack
 
