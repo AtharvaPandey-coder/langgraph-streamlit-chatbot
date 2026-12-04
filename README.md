@@ -80,7 +80,7 @@ streamlit run streamlit_threading_frontend.py
 
 ## Tech Stack
 
-Python, Streamlit, LangGraph, LangChain, Google Gemini, SQLite
+Python, Streamlit, LangGraph, LangChain, Google Gemini, SQLite,LangSmith
 
 ## Future Improvements
 
