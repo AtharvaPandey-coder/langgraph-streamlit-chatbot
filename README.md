@@ -40,10 +40,17 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
    pip install streamlit langgraph langgraph-checkpoint-sqlite langchain-google-genai langchain-core python-dotenv
    ```
 
-3. Create a `.env` file and add your key
+3. Create a `.env` file and add your keys
    ```
-   GOOGLE_API_KEY=your_key_here
+   GOOGLE_API_KEY=your_google_key_here
+
+   LANGSMITH_TRACING=true
+   LANGSMITH_API_KEY=your_langsmith_key_here
+   LANGSMITH_PROJECT=langgraph-streamlit-chatbot
    ```
+   Get a free LangSmith key at https://smith.langchain.com. To turn tracing off, set `LANGSMITH_TRACING=false`.
+
+## Run
 
 ## Run
 
