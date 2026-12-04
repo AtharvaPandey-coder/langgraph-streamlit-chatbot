@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets (your Gemini API key)
+.env
+
+# Database and its helper files (private chat history)
+chatbot.db
+chatbot.db-shm
+chatbot.db-wal
+
+# Virtual environment (if you have one)
+venv/
+.venv/
