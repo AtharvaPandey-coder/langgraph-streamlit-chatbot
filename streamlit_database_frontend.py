@@ -17,9 +17,11 @@ def reset_chat():
     add_thread(st.session_state['thread_id'])
     st.session_state['message_history']=[]
 
+
 def add_thread(thread_id):
     if thread_id not in st.session_state['chat_threads']:
         st.session_state['chat_threads'].append(thread_id)
+
 
 def load_conversation(thread_id):
     return chatbot.get_state(config={'configurable':{'thread_id':thread_id}}).values['messages']
@@ -29,7 +31,7 @@ if 'message_history' not in st.session_state:
     st.session_state['message_history'] = []
 
 if 'thread_id' not in st.session_state:
-    st.session_state['thread-id']=generate_thread()
+    st.session_state['thread_id']=generate_thread()
 
 if 'chat_threads' not in st.session_state:
     st.session_state['chat_threads']= retrieve_all_threads()
@@ -66,7 +68,7 @@ for thread in st.session_state['chat_threads'][::-1]:
 # load the conversational history
 for message in st.session_state['message_history']:
     with st.chat_message(message['role']):
-        st.text(message['content'])
+        st.markdown(message['content'])
 
 
 user_input=st.chat_input('Type Here')
@@ -74,13 +76,13 @@ user_input=st.chat_input('Type Here')
 if user_input:
     st.session_state['message_history'].append({'role':'user','content':user_input})
     with st.chat_message('user'):
-        st.text(user_input)
+        st.markdown(user_input)
         
         CONFIG={'configurable':{'thread_id':st.session_state['thread_id']}}
 
     with st.chat_message('assistant'):
         ai_message=st.write_stream(
-            message_chunk.content for message_chunk ,metadata in chatbot.stream(
+            message_chunk.text for message_chunk ,metadata in chatbot.stream(
                 {'messages':[HumanMessage(content=user_input)]},
                 config=CONFIG,stream_mode='messages'
 
