@@ -37,7 +37,7 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
 
 2. Install the dependencies
    ```
-   pip install streamlit langgraph langgraph-checkpoint-sqlite langchain-google-genai langchain-core python-dotenv
+   pip install streamlit langgraph langgraph-checkpoint-sqlite langchain-google-genai langchain-core python-dotenv langsmith
    ```
 
 3. Create a `.env` file and add your keys
