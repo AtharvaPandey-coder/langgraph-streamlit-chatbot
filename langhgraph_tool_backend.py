@@ -12,7 +12,7 @@ from langchain_core.tools import tool
 from dotenv import load_dotenv
 import sqlite3
 import requests
-
+import os
 load_dotenv()
 
 llm = ChatGoogleGenerativeAI(model='gemini-2.5-flash',google_api_key=os.getenv('GEMINI_API_KEY'))
