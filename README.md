@@ -117,7 +117,7 @@ Open your project on https://smith.langchain.com and you can:
 
 ## Tech Stack
 
-Python, Streamlit, LangGraph, LangChain, Google Gemini, SQLite,LangSmith
+Python, Streamlit, LangGraph, LangChain, Google Gemini, SQLite,LangSmith,MCP
 
 ## Future Improvements
 
