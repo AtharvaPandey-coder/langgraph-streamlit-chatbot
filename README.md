@@ -121,6 +121,6 @@ Python, Streamlit, LangGraph, LangChain, Google Gemini, SQLite,LangSmith,MCP
 
 ## Future Improvements
 
-- Tools and RAG support
 - Chat titles instead of raw thread IDs
 - Delete chat option
+- Deploy the app online
