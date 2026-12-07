@@ -5,13 +5,18 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
 ## Features
 
 - Chat UI built with Streamlit
-- LangGraph workflow (state, node, edges)
+- LangGraph workflow (state, nodes, edges)
 - Conversation memory per `thread_id`
 - Normal replies and token-by-token streaming
 - Multiple chat threads with a sidebar to start new chats and switch between them
 - Persistent chat history using a SQLite database (`chatbot.db`)
-- LangSmith tracing: every thread is tracked with its `thread_id`, so runs can be inspected and debugged
+- LangSmith tracing: every thread is tracked with its `thread_id`
+- Tool calling: the LLM decides when to call a tool
+- RAG: ask questions about your own documents
+- MCP integration: connect the chatbot to MCP tools
+- Async version of the chatbot
 - Built with `gemini-2.5-flash` (easy to swap for another model)
+
 ## Project Structure
 
 ```
