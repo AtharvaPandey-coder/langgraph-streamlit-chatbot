@@ -77,10 +77,12 @@ streamlit run streamlit_threading_frontend.py
 ## How It Works
 
 1. The user types a message in the Streamlit chat box.
-2. The frontend sends it to the LangGraph `chatbot` in the backend file.
-3. The graph runs one node (`chat_node`), which calls the LLM with the full message history.
-4. The reply is shown in the chat (all at once, or streamed token by token).
-5. The checkpointer saves the conversation under its `thread_id`:
+2. The frontend sends it to the LangGraph `chatbot` in the backend file, along with a `CONFIG` that holds the `thread_id`.
+3. The graph runs `chat_node`, which calls the LLM with the full message history.
+4. In the tool version, the graph can also route to a tool node when the LLM asks for a tool, then return the tool result to the LLM.
+5. In the RAG version, relevant chunks from your documents are retrieved and given to the LLM as context.
+6. The reply is shown in the chat (all at once, or streamed token by token).
+7. The checkpointer saves the conversation under its `thread_id`:
    - `MemorySaver` keeps it in memory (lost when the app stops).
    - `SqliteSaver` stores it in `chatbot.db`, so old chats can be listed and resumed later.
   
