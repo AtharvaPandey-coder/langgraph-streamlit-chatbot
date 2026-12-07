@@ -27,6 +27,18 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
 └── README.md
 ```
 
+## Versions
+
+| Version | Run this | What it adds |
+|---|---|---|
+| Basic | `streamlit run streamlit_frontend.py` | Full reply at once, memory per thread |
+| Streaming | `streamlit run streamlit_streaming_chatbot.py` | Token-by-token replies |
+| Threading | `streamlit run streamlit_frontend_threading.py` | Multiple chats in a sidebar |
+| SQLite | `streamlit run streamlit_database_frontend.py` | Chats saved in `chatbot.db`, resume after restart |
+| RAG | `streamlit run streamlit_frontend_rag.py` | Ask questions about your documents |
+| Async | `python chatbot_async.py` | Async graph execution |
+| MCP | `python chatbot_mcp.py` | Tools served through MCP |
+
 ## Setup
 
 1. Clone the repo
