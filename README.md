@@ -1,6 +1,7 @@
 # LangGraph Streamlit Chatbot
 
-A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers conversations using LangGraph checkpointers, first in memory and then in a SQLite database so chats survive app restarts. Every chat thread is traced with LangSmith, so you can inspect each run. It comes in four versions: normal replies, streaming replies, multi-chat with threading, and multi-chat with SQLite persistence.
+A step-by-step LangGraph chatbot project with a Streamlit chat interface. It starts with a simple chatbot and grows version by version: streaming replies, multiple chat threads, SQLite persistence, LangSmith tracing, tool calling, RAG over documents, MCP tools, and async execution.
+
 
 ## Features
 
