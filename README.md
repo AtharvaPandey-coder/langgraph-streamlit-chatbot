@@ -15,15 +15,21 @@ A chatbot with a Streamlit chat interface and a LangGraph backend. It remembers 
 ## Project Structure
 
 ```
-├── langgraph_backend.py              # LangGraph backend with in-memory checkpointer (MemorySaver)
-├── langgraph_database_backend.py     # LangGraph backend with SQLite checkpointer
-├── streamlit_frontend.py             # Streamlit UI, full reply at once
-├── streamlit_streaming_chatbot.py    # Streamlit UI, streaming reply
-├── streamlit_frontend_threading.py   # Streamlit UI, multiple chat threads (in-memory)
-├── streamlit_database_frontend.py    #Streamlit UI, it has a sqlite database that stores messages
-├── streamlit_threading_frontend.py   # Streamlit UI, multiple chat threads 
-├── chatbot.db                        # SQLite database storing conversations
-├── .env                              # API key (not uploaded to GitHub)
+├── langgraph_backend.py              # Basic backend with in-memory checkpointer (MemorySaver)
+├── langgraph_database_backend.py     # Backend with SQLite checkpointer
+├── langhgraph_tool_backend.py        # Backend with tool calling
+├── langhgraph_rag_backend.py         # Backend with RAG
+├── streamlit_frontend.py             # UI, full reply at once
+├── streamlit_streaming_chatbot.py    # UI, streaming reply
+├── streamlit_frontend_threading.py   # UI, multiple chat threads (in-memory)
+├── streamlit_database_frontend.py    # UI, multiple chats + SQLite (resume old chats)
+├── streamlit_frontend_rag.py         # UI, chat with documents (RAG)
+├── chatbot_async.py                  # Async chatbot
+├── chatbot_mcp.py                    # Chatbot with MCP tools
+├── main.py                           # Entry point
+├── chatbot.db                        # SQLite database (not uploaded to GitHub)
+├── .env                              # API keys (not uploaded to GitHub)
+├── .gitignore
 └── README.md
 ```
 
